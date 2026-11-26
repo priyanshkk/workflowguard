@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Demo must succeed by default
+        run: python -m workflowguard --demo --quiet
+
+      - name: Clean example must pass strict gate
+        run: python -m workflowguard examples/workflows/clean.yml --fail-on warning
+
+      - name: Bad example must fail
+        shell: bash
+        run: |
+          set +e
+          python -m workflowguard examples/workflows/bad.yml --quiet
+          code=$?
+          set -e
+          test "$code" -eq 1
+
+      - name: JSON report shape
+        run: |
+          python -m workflowguard examples/workflows/bad.yml --format json > report.json
+          python -c "import json; d=json.load(open('report.json')); assert d['score'] < 50 and d['counts']['error'] >= 1"

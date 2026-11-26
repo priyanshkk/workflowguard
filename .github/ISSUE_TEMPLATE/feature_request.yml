@@ -1,0 +1,31 @@
+name: Rule request
+description: Suggest a workflow risk worth detecting
+title: "[Rule]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: risk
+    attributes:
+      label: What real failure or attack would this prevent?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal workflow snippet
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: severity
+    attributes:
+      label: Suggested severity
+      placeholder: error / warning / info
+    validations:
+      required: true
+  - type: textarea
+    id: noise
+    attributes:
+      label: How would you avoid false positives?
+    validations:
+      required: false

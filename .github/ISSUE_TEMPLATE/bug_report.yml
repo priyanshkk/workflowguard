@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a false positive, missed rule, or parser error
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove real secrets and private repository names before pasting a workflow.
+  - type: input
+    id: version
+    attributes:
+      label: WorkflowGuard version
+      placeholder: workflowguard 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.4"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command used
+      placeholder: workflowguard .github/workflows --fail-on warning
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Minimal workflow that reproduces the issue
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected rule ID
+      placeholder: WG008
+    validations:
+      required: false
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output
+      render: text
+    validations:
+      required: true

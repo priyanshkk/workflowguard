@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://priyanshkk.github.io/workflowguard/sitemap.xml
