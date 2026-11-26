@@ -52,5 +52,5 @@ jobs:
 
       - name: JSON report shape
         run: |
-          python -m workflowguard examples/workflows/bad.yml --format json > report.json
+          python -m workflowguard examples/workflows/bad.yml --format json --fail-on never > report.json
           python -c "import json; d=json.load(open('report.json')); assert d['score'] < 50 and d['counts']['error'] >= 1"
